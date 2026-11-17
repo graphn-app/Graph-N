@@ -30,7 +30,6 @@ private:
 
     std::string m_license;
     std::string m_third_party;
-    std::string m_privacy;
     std::string m_readme;
     std::string* m_text_buffer = nullptr;
 

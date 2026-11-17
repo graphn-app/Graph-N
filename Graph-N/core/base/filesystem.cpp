@@ -134,12 +134,11 @@ std::filesystem::path get_app_icon_path(bool png)
     return path;
 }
 
-void get_license_paths(std::filesystem::path& license, std::filesystem::path& third_party, std::filesystem::path& privacy, std::filesystem::path& readme)
+void get_license_paths(std::filesystem::path& license, std::filesystem::path& third_party, std::filesystem::path& readme)
 {
     auto root = get_root_directory_path();
     license =       root / "EULA.txt";
     third_party =   root / "THIRD-PARTY-NOTICES.txt";
-    privacy =       root / "PRIVACY.md";
     readme =        root / "README.md";
 }
 

@@ -38,12 +38,11 @@ void AboutDlg::init()
     m_version = ver::ver_as_caption();
     m_release_date = fmt::format("{:02} {}, {}", ver::release_day, tools::dt::month_name(ver::release_month, 5), ver::release_year);
 
-    std::filesystem::path license, third_party, privacy, readme;
-    fs::get_license_paths(license, third_party, privacy, readme);
+    std::filesystem::path license, third_party, readme;
+    fs::get_license_paths(license, third_party, readme);
 
     m_license = tools::path::read_file(license, false);
     m_third_party = tools::path::read_file(third_party, false);
-    m_privacy = tools::path::read_file(privacy, false);
     m_readme = tools::path::read_file(readme, false);
 
     std::string v, d;
@@ -241,11 +240,6 @@ DlgCode AboutDlg::show(bool& /*focused*/)
             if (ImGui::BeginTabItem("EULA"))
             {
                 m_text_buffer = &m_license;
-                ImGui::EndTabItem();
-            }
-            if (ImGui::BeginTabItem("Privacy Policy"))
-            {
-                m_text_buffer = &m_privacy;
                 ImGui::EndTabItem();
             }
             if (ImGui::BeginTabItem("Third-party Notices"))
